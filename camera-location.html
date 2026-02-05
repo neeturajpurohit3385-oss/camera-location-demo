@@ -1,0 +1,84 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Camera & Location Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 20px;
+        }
+        video {
+            width: 300px;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .notice {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Camera & Location Demo</h2>
+
+<div class="notice">
+    <strong>Privacy Notice:</strong><br>
+    This website uses your camera and location only for live display.<br>
+    No photos, videos, or location data are saved or shared.
+</div>
+
+<button onclick="startCamera()">Enable Camera</button>
+<br>
+<video id="video" autoplay></video>
+
+<br><br>
+
+<button onclick="getLocation()">Get Location</button>
+<p id="location"></p>
+
+<script>
+    // Camera (Live preview only)
+    function startCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                document.getElementById("video").srcObject = stream;
+            })
+            .catch(error => {
+                alert("Camera permission denied.");
+            });
+    }
+
+    // Location (Live only)
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    document.getElementById("location").innerText =
+                        "Latitude: " + position.coords.latitude +
+                        " | Longitude: " + position.coords.longitude;
+                },
+                error => {
+                    alert("Location permission denied.");
+                }
+            );
+        } else {
+            alert("Geolocation not supported.");
+        }
+    }
+</script>
+
+</body>
+</html>
